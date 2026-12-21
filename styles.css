@@ -682,9 +682,7 @@ img { max-width: 100%; }
 
 .hero:hover .hero-title, .hero.is-lifted .hero-title { color: var(--ink); }
 
-/* Hover: spotlight one, dim the rest */
-.wall.has-lift .hero:not(.is-lifted) { opacity: 0.3; filter: saturate(0.55) brightness(0.72); }
-.wall.has-lift .month-head, .wall.has-lift .year-head { opacity: 0.55; }
+/* Hover: lift and scale the hovered poster only (the rest of the wall stays as is) */
 .hero.is-lifted { z-index: 8; }
 .hero.is-lifted .poster-wrap {
   transform: translateY(-9px) scale(1.06);

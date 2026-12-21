@@ -1,0 +1,9 @@
+# 本地原始缓存 / 抓取中间产物（原图存档、原始接口响应、日志等，勿提交）
+cache/
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+
+# WebP 只是本地抓取/生成 AVIF 的中间产物（页面只用 AVIF），不进仓库
+assets/posters/*.webp
