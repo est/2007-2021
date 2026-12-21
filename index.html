@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观影英雄墙 · 2007—2021</title>
+  <meta name="description" content="按年 / 月分组的豆瓣观影记录英雄墙：1412 部看过的电影，一面挂满海报的时光墙。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1120%27/%3E%3Cpath d=%27M14 18h36v30H14z%27 fill=%27none%27 stroke=%27%23dfa63b%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 25l3.2 7.4L43 34l-6 5.3L38.8 47 32 42.8 25.2 47 27 39.3 21 34l7.8-1.6z%27 fill=%27%23dfa63b%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-bulbs" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="eyebrow"><span class="rule"></span>MY PRIVATE HERO WALL · 2007 — 2021<span class="rule"></span></div>
+      <h1>观影<span class="accent">英雄</span>墙</h1>
+      <p class="lede">每一张海报，都是一段被英雄照亮的时间。按年、按月，把看过的电影挂满这面墙。</p>
+
+      <div class="stats" id="stats" aria-label="观影统计">
+        <div class="stat"><strong id="stat-total">—</strong><span>部看过</span></div>
+        <div class="stat"><strong id="stat-years">—</strong><span>个年份</span></div>
+        <div class="stat"><strong id="stat-months">—</strong><span>个月份</span></div>
+        <div class="stat"><strong id="stat-comments">—</strong><span>条短评</span></div>
+        <div class="stat"><strong id="stat-five">—</strong><span>部五星</span></div>
+        <div class="rating-chart" id="ratingChart" aria-label="我的评分分布"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="console" id="console" aria-label="英雄墙控制台">
+    <div class="console-inner">
+      <div class="console-row year-row">
+        <span class="console-label">年份</span>
+        <div class="year-chips" id="yearChips" role="tablist" aria-label="按年份跳转"></div>
+      </div>
+      <div class="console-row filter-row">
+        <div class="filters" id="filters" role="group" aria-label="筛选">
+          <button class="chip is-active" type="button" data-filter="all">全部 <i>—</i></button>
+          <button class="chip" type="button" data-filter="r5">★5 <i>—</i></button>
+          <button class="chip" type="button" data-filter="r4">★4 <i>—</i></button>
+          <button class="chip" type="button" data-filter="r3">★3 <i>—</i></button>
+          <button class="chip" type="button" data-filter="r12">★2 及以下 <i>—</i></button>
+          <button class="chip" type="button" data-filter="commented">有短评 <i>—</i></button>
+          <button class="chip" type="button" data-filter="unrated">未评分 <i>—</i></button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+          <input id="search" type="search" placeholder="搜索片名 / 别名" autocomplete="off" spellcheck="false" aria-label="搜索片名或别名">
+        </label>
+        <div class="replay-controls">
+          <button class="btn btn-primary" id="replayBtn" type="button">▶ 逐月回放</button>
+          <button class="btn" id="nextBtn" type="button" hidden>下一月 →</button>
+          <button class="btn btn-ghost" id="allBtn" type="button" hidden>显示全部</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wall" id="wall" aria-label="按年份和月份分组的观影海报墙">
+    <div class="wall-status" id="wallStatus" aria-live="polite"></div>
+    <div id="wallContent"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-frame">?</div>
+      <h2>这面墙上暂时没有英雄</h2>
+      <p>换个筛选条件或搜索关键词试试。</p>
+      <button class="btn" id="clearFilters" type="button">清空筛选</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>观影英雄墙 · 数据来自本地 doubak 备份（2007—2021）· 海报与条目信息来自豆瓣 / TMDB / IMDb，仅本地存档展示</p>
+    <p>共 <span id="footTotal">—</span> 部英雄 · 悬停聚光 · 点击翻开英雄档案 · ← → ↑ ↓ 切换 · Enter 打开 · Esc 关闭</p>
+  </footer>
+
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="ticket" id="ticket" role="dialog" aria-modal="true" aria-labelledby="t-name" hidden>
+    <button class="ticket-close" id="ticketClose" type="button" aria-label="关闭英雄档案">×</button>
+    <div class="ticket-inner">
+      <div class="ticket-poster-col">
+        <div class="ticket-frame" id="tFrame">
+          <img id="t-poster" alt="" width="300" height="450">
+          <div class="ticket-no-poster" id="tNoPoster" hidden><span id="t-no-poster-title"></span></div>
+        </div>
+        <div class="ticket-stamp" id="t-stamp">已收入英雄墙</div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="ticket-kicker">英雄档案 · HERO FILE <span id="t-no">NO.0000</span></div>
+        <h2 class="ticket-name" id="t-name">—</h2>
+        <p class="ticket-alt" id="t-alt"></p>
+
+        <div class="ticket-rating-row">
+          <div class="ticket-stars" id="t-stars" aria-hidden="true"></div>
+          <div class="ticket-rating-text" id="t-rating-text">未评分</div>
+          <div class="ticket-date" id="t-date">—</div>
+        </div>
+
+        <blockquote class="memo" id="t-comment"></blockquote>
+
+        <dl class="meta-grid" id="t-meta"></dl>
+
+        <div class="ticket-tags" id="t-tags"></div>
+
+        <div class="ticket-actions">
+          <a class="btn btn-primary" id="t-link" target="_blank" rel="noopener noreferrer">在豆瓣打开 ↗</a>
+          <span class="ticket-source" id="t-source"></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="data/movies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
